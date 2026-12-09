@@ -10,8 +10,10 @@ authors:
     given-names: Tu
     email: tuhu@ssi.dk
     affiliation: "Statens Serum Institut, Denmark"
-version: "0.0.1"
-date-released: "2026-08-30"
+version: "0.1.0"
+date-released: "2026-12-09"
+repository-code: "https://github.com/tuhulab/validrops-py"
+url: "https://validrops-py.readthedocs.io/"
 license: GPL-3.0
 keywords:
   - scrna-seq
