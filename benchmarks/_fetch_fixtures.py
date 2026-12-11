@@ -3,8 +3,9 @@
 Default (no arguments): the parotid-gland 10x matrices (Zenodo 7470666, CC-BY-4.0).
 ``--extra``: mouse-brain-5k (Zenodo 7993711), carotid-visium (Zenodo 22024050),
 mouse-olfactory-bulb (Zenodo 15024747), and the derived parotid raw subset.
-``--all``: the PBMC 4k raw HDF5 (10x Chromium v2, Cell Ranger 2.1.0) plus
-parotid, mouse-brain-5k, carotid-visium, and mouse-olfactory-bulb.
+``--pbmc``: only the PBMC 4k raw HDF5 (10x Chromium v2, Cell Ranger 2.1.0).
+``--all``: PBMC 4k plus parotid, mouse-brain-5k, carotid-visium, and
+mouse-olfactory-bulb.
 
 Resumable: an existing file of the expected size is kept; partial files are
 re-downloaded.
@@ -203,6 +204,9 @@ if __name__ == "__main__":
     import sys
     import urllib.parse
 
+    if len(sys.argv) > 1 and sys.argv[1] == "--pbmc":
+        download_pbmc()
+        sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == "--export-mtx":
         export_mtx()
         sys.exit(0)
